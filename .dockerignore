@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.git/
+data/raw_shipments.parquet
+data/clean_shipments.parquet
+notebooks/
+build_stage6.py

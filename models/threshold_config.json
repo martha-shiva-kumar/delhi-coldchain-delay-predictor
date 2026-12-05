@@ -1,0 +1,79 @@
+{
+  "model_name": "Tuned LightGBM",
+  "optimal_threshold": 0.11,
+  "cost_matrix": {
+    "fn_cost_inr": 8000.0,
+    "fp_cost_inr": 1000.0
+  },
+  "test_metrics": {
+    "baseline_pr_auc": 0.4607,
+    "tuned_pr_auc": 0.5962,
+    "relative_improvement_pct": 29.41,
+    "tuned_roc_auc": 0.8179,
+    "precision_at_opt_thresh": 0.3834,
+    "recall_at_opt_thresh": 0.8365,
+    "f1_at_opt_thresh": 0.5258,
+    "test_cost_default_050_inr": 258377000.0,
+    "test_cost_optimal_inr": 125919000.0
+  },
+  "validation_benchmark": {
+    "LogisticRegression (Baseline)": {
+      "val_pr_auc": 0.42509300175098036,
+      "val_roc_auc": 0.7481888188991841
+    },
+    "RandomForest": {
+      "val_pr_auc": 0.5212043158901852,
+      "val_roc_auc": 0.7876684208195625
+    },
+    "XGBoost": {
+      "val_pr_auc": 0.5272486877864692,
+      "val_roc_auc": 0.7902762587292848
+    },
+    "LightGBM": {
+      "val_pr_auc": 0.5273080213906132,
+      "val_roc_auc": 0.7907359717325435
+    }
+  },
+  "best_hyperparameters": {
+    "subsample": 0.85,
+    "num_leaves": 31,
+    "n_estimators": 250,
+    "min_child_samples": 120,
+    "learning_rate": 0.04,
+    "colsample_bytree": 0.95
+  },
+  "feature_names": [
+    "num__route_distance_km",
+    "num__vehicle_age_yrs",
+    "num__cargo_temp_c",
+    "num__target_temp_c",
+    "num__temp_deviation_c",
+    "num__hub_dwell_mins",
+    "num__dispatch_hour",
+    "num__dispatch_dayofweek",
+    "num__dispatch_month",
+    "num__is_peak_traffic",
+    "num__is_fog_season",
+    "num__is_congested_hub",
+    "num__was_scan_out_of_order",
+    "cat__hub_id_DEL_AZADPUR",
+    "cat__hub_id_DEL_BAWANA",
+    "cat__hub_id_DEL_DWARKA",
+    "cat__hub_id_DEL_FARIDABAD",
+    "cat__hub_id_DEL_GHAZIPUR",
+    "cat__hub_id_DEL_GURUGRAM_IMT",
+    "cat__hub_id_DEL_KUNDLI",
+    "cat__hub_id_DEL_NARELA",
+    "cat__hub_id_DEL_NOIDA_SEC63",
+    "cat__hub_id_DEL_OKHLA",
+    "cat__hub_id_DEL_ROHINI",
+    "cat__hub_id_DEL_SONIPAT",
+    "cat__vehicle_type_INSULATED_MINI",
+    "cat__vehicle_type_REEFER_TRUCK_10T",
+    "cat__vehicle_type_REEFER_VAN",
+    "cat__weather_code_CLEAR",
+    "cat__weather_code_FOG",
+    "cat__weather_code_HEATWAVE",
+    "cat__weather_code_RAIN"
+  ]
+}
