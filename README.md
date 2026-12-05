@@ -50,3 +50,16 @@ An end-to-end Machine Learning system that predicts cold-chain SLA delivery dela
 ### Containerized Deployment (Docker Compose)
 
     docker compose up --build
+
+## Visual Walkthrough & Model Diagnostics
+
+### 1. Model Benchmark & Asymmetric Cost-Matrix Optimization
+![Model Benchmark and Cost Curve](assets/model_and_cost_performance.png)
+
+### 2. Global Delay Drivers (SHAP TreeExplainer)
+![Global SHAP Feature Importance](models/shap_global_importance.png)
+
+### 3. Live Operations Dashboard (Single-Shipment Triage & Drift Monitor)
+| Single-Shipment Risk & Live SHAP Drivers | Batch Scoring & PSI/KS Drift Audit |
+| :---: | :---: |
+| ![Single Shipment Risk Check](assets/dashboard_risk_check.png) | ![Batch Drift Monitor](assets/dashboard_drift_monitor.png) |

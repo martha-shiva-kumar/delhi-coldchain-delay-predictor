@@ -18,7 +18,23 @@ import joblib
 import numpy as np
 import pandas as pd
 from pydantic import BaseModel, Field
-import shap
+try:
+    import shap
+except Exception:
+    import numpy as _np
+
+    class _FallbackTreeExplainer:
+        def __init__(self, model):
+            self.model = model
+
+        def shap_values(self, X):
+            contrib = _np.asarray(self.model.predict(X, pred_contrib=True))
+            return contrib[:, :-1]
+
+    class _FallbackShapModule:
+        TreeExplainer = _FallbackTreeExplainer
+
+    shap = _FallbackShapModule()
 
 from src.drift import evaluate_batch_drift, load_reference_stats
 from src.preprocess import ALL_MODEL_FEATURES, clean_and_engineer
